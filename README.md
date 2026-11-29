@@ -24,6 +24,8 @@ node scripts/build-minis.mjs
 
 It rejects broken grids, mismatched clue counts, two-letter words, unchecked squares, repeated answers and clues that give away their answer, then rewrites the packs and `calendar.json`. `scripts/fill-mini.py` suggests candidate grid fills from a word list. Review every grid by hand before publishing.
 
+For a read-only editorial check, run `node scripts/build-minis.mjs --check`. It also checks that links such as `4-Down` point to another entry in that grid. The writing brief, examples, and commands for blind same-grid and historical comparisons are in the [Pocket Mini style guide and evals](scripts/mini-clues.md).
+
 Each solve also sends anonymous start, check and finish events to Supabase, along with a random per-browser ID (`site/mini/results.mjs`; schema in `supabase/migrations/`). Plays on a local server aren't recorded unless the URL has `?record`. To see how hard each puzzle played:
 
 ```sh

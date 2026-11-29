@@ -2,6 +2,7 @@
 //
 //   node scripts/build-minis.mjs               re-check and repack the current packs
 //   node scripts/build-minis.mjs puzzles.json  replace every pack with this list
+//   node scripts/build-minis.mjs --check [puzzles.json]  validate without repacking
 //
 // Each puzzle is {rows: [5 strings of A–Z or #], across: [...], down: [...]},
 // with clues in number order. The build fails on any problem it finds.
@@ -12,7 +13,11 @@ const dir = new URL("../site/mini/puzzles/", import.meta.url);
 const packSize = 28;
 const packs = () => readdirSync(dir).filter(f => /^\d+\.json$/.test(f)).sort((a, b) => parseInt(a) - parseInt(b));
 
-const source = process.argv[2];
+const args = process.argv.slice(2);
+const checkOnly = args.includes("--check");
+const sources = args.filter(arg => arg !== "--check");
+if (sources.length > 1) throw new Error("Supply at most one puzzle list");
+const [source] = sources;
 const puzzles = source
   ? JSON.parse(readFileSync(source, "utf8"))
   : packs().flatMap(f => JSON.parse(readFileSync(new URL(f, dir), "utf8")));
@@ -32,7 +37,13 @@ puzzles.forEach((p, index) => {
   puzzle.entries.forEach((e, k) => {
     if (e.cells.length < 3) fail(`${words[k]} is shorter than three letters`);
     if (typeof e.clue !== "string" || !e.clue.trim()) fail(`${e.num} ${e.dir} has no clue`);
-    else if (new RegExp(`\\b${words[k]}\\b`, "i").test(e.clue)) fail(`the clue for ${words[k]} gives it away`);
+    else {
+      if (new RegExp(`\\b${words[k]}\\b`, "i").test(e.clue)) fail(`the clue for ${words[k]} gives it away`);
+      for (const [label, number, direction] of e.clue.matchAll(/\b(\d+)[‐‑–-](Across|Down)\b/gi)) {
+        const target = puzzle.entries.find(entry => entry.num === Number(number) && entry.dir === direction.toLowerCase());
+        if (!target || target === e) fail(`${e.num} ${e.dir} has an invalid reference to ${label}`);
+      }
+    }
   });
   puzzle.solution.forEach((ch, i) => {
     if (ch !== "#" && (puzzle.at[i].across == null || puzzle.at[i].down == null)) fail(`square ${i} is only in one word`);
@@ -46,6 +57,10 @@ puzzles.forEach((p, index) => {
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
+}
+if (checkOnly) {
+  console.log(`Validated ${puzzles.length} puzzles`);
+  process.exit(0);
 }
 
 for (const f of packs()) unlinkSync(new URL(f, dir));
