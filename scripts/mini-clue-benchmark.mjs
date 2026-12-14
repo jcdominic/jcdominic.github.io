@@ -10,9 +10,10 @@ const archive = "https://raw.githubusercontent.com/timjkong/nyt-crossword-data/6
 const packs = fileURLToPath(new URL("../site/mini/puzzles/", import.meta.url));
 // The judge reads completed answers. Use the same unambiguous phrase spellings
 // on both sides so it can evaluate how the spoken phrase fits its clue.
-const phraseForms = new Map(["B PLUS", "I'M OUT", "NO-FEE", "NOT SO", "SO DO I"].map(
-  phrase => [phrase.replace(/[^A-Z]/g, ""), phrase],
-));
+const phraseForms = new Map([
+  "A-LIST", "B PLUS", "DIDN'T", "D-NY", "I'M OUT", "IN ALL", "NO-FEE", "NOT SO",
+  "ON GOD", "OPT IN", "RAN ON", "SHE'S", "SO DO I", "THAT'S", "UH-HUH",
+].map(phrase => [phrase.replace(/[^A-Z]/g, ""), phrase]));
 
 async function readIssues(dir, issues) {
   const {count, packSize} = JSON.parse(await readFile(join(dir, "calendar.json"), "utf8"));
