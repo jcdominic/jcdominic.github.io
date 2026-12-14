@@ -20,6 +20,7 @@ A linked pair earns its space when getting one answer makes the other more satis
 | An object could be almost anything | Show it doing something distinctive | RACK — “Triangle removed just before the break” |
 | A short word needs a quick way in | Clue it as something someone would say | BINGO — “You hit the nail on the head!” |
 | A riddle feels vague even after the reveal | Supply the word that makes the second reading fair | RENT — “Boardwalk” pins the landing fee to Monopoly |
+| Two entries use the same letters | Give a direct clue, then describe the move that turns one answer into the other | CENTS — “100 to a dollar, or 1-Across with its S sent to the back” (SCENT) |
 
 ### Testing a clue before the answer is known
 
@@ -106,3 +107,22 @@ We then selected the seventh issue in each pack (7, 35 and 63) against September
 | Pocket second | 8.9 | 7.1 | The same two clues landed again. The reviewer suggested trimming PETIT and overlooked the capital R that cues the truck in the archive’s HONK clue. |
 
 Both reviewers preferred Pocket on this sample. Their objections to standard fill and their different readings of the archive’s jokes make the size of that lead uncertain. The more repeatable finding was which Pocket clues earned their second reading. A first-time human solve can test whether those clues work before the answer is visible.
+
+## December 2026 · Issues 83–110
+
+The four-week batch has 280 different answers. None appeared in the previous 25 issues; 228 are new to Pocket. For the next batch, check the tail of the previous pack as well as the new grids. The builder catches duplicates within a puzzle, not across days.
+
+Each row below uses two fresh judges. Scores are **Pocket / comparison**, in that order, even when Pocket was presented second. The archive dates are from 2024.
+
+| Pocket issues | Comparison | Pocket first | Pocket second |
+| --- | --- | --- | --- |
+| 83, 93, 103 (draft) | March 11, 14, 17 | 9.2 / 8.4 | 9.0 / 7.6 |
+| 83, 93, 103 (five edits) | Same grids, draft clues | 9.0 / 8.5 | 9.0 / 7.9 |
+| 84, 92, 100, 108 (held out) | April 1, 4, 7, 10 | 9.0 / 7.5 | 9.3 / 8.5 |
+| 85, 91, 97, 107 (no links) | February 13, 16, 19, 22 | 9.0 / 6.8 | 8.9 / 7.2 |
+
+Both same-grid judges preferred KEEP’s promise/library book contrast and CHOP’s karate/pork pairing to the original blanks. Playful payoff rose from 2.3 to 2.7 and 2.4 to 2.7 out of 3. Fairness stayed at 2.8 and rose from 2.5 to 2.8. The judges split on ROGUE; we kept “scrambling ROUGE” to make the letter trick explicit.
+
+The April comparison favored the SCENT → CENTS move and the two readings of SLICE. Pocket scored 2.7/3 for playfulness in both orders and 2.7 and 2.8/3 for fairness. Both judges flagged “Let borrow” for LENT. We changed it to “Handed over, expecting it back” after scoring.
+
+Three of those four issues had links, so we also sampled four without any. Pocket scored 2.8 and 2.7/3 for both playfulness and fairness. Both judges liked RADIO and PILOT but found the two “Sound of …” clues repetitive, even though SLAP and SLAM differ by just one letter. We kept the straight clue for SLAP and changed SLAM to “A door’s last word in an argument?” after scoring. These are editorial reactions to samples, not solve results for the full batch.
